@@ -1,6 +1,6 @@
 {
   "name": "@ayazmo/core",
-  "version": "0.7.0-rc.0",
+  "version": "0.6.8",
   "description": "Ayazmo core functionality",
   "exports": "./dist/index.js",
   "author": "Tsvetan Nikolov",
@@ -10,8 +10,8 @@
     "dist"
   ],
   "dependencies": {
-    "@ayazmo/types": "^0.7.0-rc.0",
-    "@ayazmo/utils": "^0.7.0-rc.0",
+    "@ayazmo/types": "^0.6.8",
+    "@ayazmo/utils": "^0.6.8",
     "@fastify/auth": "^5.1.2",
     "@fastify/awilix": "^8.3.2",
     "@fastify/cookie": "^11.1.5",

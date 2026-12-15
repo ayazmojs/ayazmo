@@ -1,6 +1,6 @@
 {
   "name": "ayazmo",
-  "version": "0.7.0-rc.0",
+  "version": "0.6.8",
   "description": "Ayazmo CLI to streamline the developers experience. Scaffold a new API, manage migrations and more",
   "exports": {
     ".": "./dist/index.js",
@@ -11,9 +11,9 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@ayazmo/core": "^0.7.0-rc.0",
-    "@ayazmo/types": "^0.7.0-rc.0",
-    "@ayazmo/utils": "^0.7.0-rc.0",
+    "@ayazmo/core": "^0.6.8",
+    "@ayazmo/types": "^0.6.8",
+    "@ayazmo/utils": "^0.6.8",
     "chalk": "^5.4.1",
     "commander": "^12.1.0",
     "dotenv": "^16.3.1",
