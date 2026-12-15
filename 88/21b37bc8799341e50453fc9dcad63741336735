@@ -1,0 +1,31 @@
+packages/utils/package.json
+  s_a5d5151bbbf6b4::t_ef17d7bab897a7 29
+packages/core/src/plugins/plugin-manager.ts
+  s_a5d5151bbbf6b4::t_5c0308c634b2d8 186
+packages/core/src/core-plugins/core-plugin-manager.ts
+  s_a5d5151bbbf6b4::t_5c0308c634b2d8 205
+packages/core/src/core-plugins/websocket/src/bootstrap.ts
+  s_a5d5151bbbf6b4::t_601ccedd5250dd 17,19
+packages/core/__tests__/zod-schemas.test.mjs
+  s_a5d5151bbbf6b4::t_c82400d773e5fa 1-36
+packages/utils/src/config.ts
+  s_a5d5151bbbf6b4::t_cfabc9b7eefb88 106,133,185,240-241,270,303
+yarn.lock
+  s_a5d5151bbbf6b4::t_beab5ae9b5ec51 5648-5651
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "8821b37bc8799341e50453fc9dcad63741336735",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
