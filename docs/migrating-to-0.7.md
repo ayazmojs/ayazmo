@@ -41,6 +41,20 @@ Pino 10 is also resolved now. Extra arguments to `log.error('message', value)` a
 
 `ayazmo app:create` and `ayazmo plugin:create` now fetch their templates with a shallow `git clone` (the previous `tiged` pinned a vulnerable node-tar). Install `git` where you run the CLI. The CLI's own Node requirement is 20.12 or later (`@ayazmo/core` stays at 20.9).
 
+### Clearing the `ajv` finding in `npm audit`
+
+`@mikro-orm/migrations` depends on `umzug`, which pins `@rushstack/ts-command-line` and, through it, `ajv ~8.13`. That version has a ReDoS advisory that only applies when `ajv` runs with the `$data` option, which rushstack does not use, so it is not reachable from Ayazmo. Nothing in this repository can change a nested version pin for consumers. To silence the audit finding in your service:
+
+```jsonc
+// npm (package.json)
+"overrides": { "@rushstack/node-core-library": { "ajv": "~8.18.0" } }
+
+// yarn 1 (package.json)
+"resolutions": { "**/@rushstack/node-core-library/ajv": "~8.18.0" }
+```
+
+Verified with the polls service: migrations run, the server boots, and `npm audit --omit=dev` reports no findings.
+
 ### CORS
 
 `@fastify/cors` 11 narrowed its default allowed methods to `GET,HEAD,POST`. Ayazmo keeps the Fastify 4 default (`GET,HEAD,PUT,PATCH,POST,DELETE`) in its default config, so nothing changes unless you set `app.cors.methods` yourself. If you do, your list replaces the default.
