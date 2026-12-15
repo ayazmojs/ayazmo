@@ -34,5 +34,8 @@
   "gitHead": "17593bb5beba1cc1344201629c6ca59483c226b7",
   "devDependencies": {
     "@types/glob": "^8.1.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

@@ -38,7 +38,7 @@
     "prepare": "husky"
   },
   "engines": {
-    "node": ">=20.5.0"
+    "node": ">=22.13.0"
   },
   "publishConfig": {
     "access": "public"

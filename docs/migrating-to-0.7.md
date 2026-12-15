@@ -6,9 +6,9 @@ Upstream reference: [Fastify v5 migration guide](https://fastify.dev/docs/latest
 
 ## Applications
 
-### Node.js 20.9 or later
+### Node.js 22.13 or later
 
-`@ayazmo/core` now declares `engines.node >= 20.9.0` (required by mercurius 16).
+All Ayazmo packages now declare `engines.node >= 22.13.0`. Node 20 is no longer supported: it reached end of life in April 2026, and the current Fastify dependency tree needs Node 22. `cookie` 2 (pulled in by `@fastify/cookie` and by Fastify's own `light-my-request`) requires Node 22, `content-disposition` 3 (`@fastify/static`) requires Node 22, and `awilix-manager` 7.2 (`@fastify/awilix`) requires Node 22.13. On Node 20, `yarn install` fails with `The engine "node" is incompatible with this module`, and `npm install` prints `EBADENGINE` warnings.
 
 ### Pass logger instances as `loggerInstance`
 
@@ -37,9 +37,9 @@ Pino 10 is also resolved now. Extra arguments to `log.error('message', value)` a
 
 `@ayazmo/types` used to re-export `SqliteDriver`. It is removed, together with the `@mikro-orm/sqlite` dependency, because the framework itself only uses `PostgreSqlDriver` and the dependency brought in `sqlite3` and its native build chain. If you use SQLite, add `@mikro-orm/sqlite` to your own dependencies and import the driver from it.
 
-### The `ayazmo` CLI needs `git` and Node.js 20.12
+### The `ayazmo` CLI needs `git`
 
-`ayazmo app:create` and `ayazmo plugin:create` now fetch their templates with a shallow `git clone` (the previous `tiged` pinned a vulnerable node-tar). Install `git` where you run the CLI. The CLI's own Node requirement is 20.12 or later (`@ayazmo/core` stays at 20.9).
+`ayazmo app:create` and `ayazmo plugin:create` now fetch their templates with a shallow `git clone` (the previous `tiged` pinned a vulnerable node-tar). Install `git` where you run the CLI.
 
 ### Clearing the `ajv` finding in `npm audit`
 

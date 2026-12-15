@@ -50,7 +50,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.13.0"
   },
   "gitHead": "17593bb5beba1cc1344201629c6ca59483c226b7"
 }
