@@ -36,7 +36,7 @@
     "build": "rimraf dist && tsc --build",
     "watch": "tsc --build --watch",
     "prepublishOnly": "cross-env NODE_ENV=production tsc --build",
-    "test": "find __tests__ -name \"*.test.mjs\" -exec node --import tsx --test {} ';'"
+    "test": "find __tests__ -name \"*.test.mjs\" -print0 | xargs -0 -n1 node --import tsx --test"
   },
   "devDependencies": {
     "@types/node": "^20.11.24",

@@ -31,7 +31,7 @@
   },
   "scripts": {
     "build": "turbo run build --no-daemon",
-    "test": "NODE_ENV=test turbo run test",
+    "test": "NODE_ENV=test turbo run test --concurrency=1",
     "publish": "changeset publish",
     "version": "changeset version",
     "lint": "eslint --config eslint.config.mjs .",

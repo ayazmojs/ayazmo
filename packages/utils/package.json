@@ -13,7 +13,7 @@
     "build": "rimraf dist && tsc --build",
     "watch": "tsc --build --watch",
     "prepublishOnly": "cross-env NODE_ENV=production tsc --build",
-    "test": "node --import tsx --test __tests__"
+    "test": "node --import tsx --test __tests__/*.test.*"
   },
   "dependencies": {
     "@ayazmo/types": "^0.6.8",
