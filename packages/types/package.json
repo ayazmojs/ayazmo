@@ -10,7 +10,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "rimraf dist && tsc --build",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --build",
     "watch": "tsc --build --watch",
     "prepublishOnly": "cross-env NODE_ENV=production tsc --build"
   },

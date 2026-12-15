@@ -31,7 +31,7 @@
     "ulidx": "^2.4.1"
   },
   "scripts": {
-    "build": "rimraf dist && tsc --build",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --build",
     "watch": "tsc --build --watch",
     "prepublishOnly": "cross-env NODE_ENV=production tsc --build",
     "test": "find __tests__ -name \"*.test.mjs\" -print0 | xargs -0 -n1 node --import tsx --test"
