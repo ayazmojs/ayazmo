@@ -62,6 +62,10 @@ npx ayazmo config:template
 
 Learn more about [configuration options](./docs/configuration.md).
 
+## Upgrading
+
+See [Migrating to Ayazmo 0.7 (Fastify 5)](./docs/migrating-to-0.7.md).
+
 ## Developing the framework
 
 ```bash

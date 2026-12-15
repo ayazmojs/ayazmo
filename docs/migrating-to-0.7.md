@@ -1,0 +1,84 @@
+# Migrating to Ayazmo 0.7 (Fastify 5)
+
+0.7 upgrades Fastify from 4.28 to 5.12. Fastify 4 receives no fixes for the current security advisories, so staying on 0.6 means staying exposed. This page lists what to change in an application or plugin.
+
+Upstream reference: [Fastify v5 migration guide](https://fastify.dev/docs/latest/Guides/Migration-Guide-V5/).
+
+## Applications
+
+### Node.js 20.9 or later
+
+`@ayazmo/core` now declares `engines.node >= 20.9.0` (required by mercurius 16).
+
+### Pass logger instances as `loggerInstance`
+
+Fastify 5 only accepts a logger *instance* through `loggerInstance`. `logger` accepts an options object (or a boolean).
+
+```js
+// before
+const server = new Server({ logger: pino(ecsFormat()) })
+
+// after
+const server = new Server({ loggerInstance: pino(ecsFormat()) })
+
+// unchanged: an options object
+const server = new Server({ logger: { level: 'info' } })
+```
+
+An instance in `logger` throws `FST_ERR_LOG_INVALID_LOGGER_CONFIG` when the server is constructed. TypeScript does not catch this.
+
+Pino 10 is also resolved now. Extra arguments to `log.error('message', value)` are only printed when the message has a `%s` placeholder; pass an object instead: `log.error({ err }, 'message')`.
+
+### CORS
+
+`@fastify/cors` 11 narrowed its default allowed methods to `GET,HEAD,POST`. Ayazmo keeps the Fastify 4 default (`GET,HEAD,PUT,PATCH,POST,DELETE`) in its default config, so nothing changes unless you set `app.cors.methods` yourself. If you do, your list replaces the default.
+
+## Plugins
+
+### Declare `fastify` as a peer dependency
+
+A regular `dependencies` entry on Fastify 4 (for example `"fastify": "^4.26.2"`) installs a second Fastify next to Ayazmo's. Decorators and encapsulation then break without an error. Use a peer dependency on `^5.12.2` and let Ayazmo provide it. After installing, `npm ls fastify` should show exactly one version.
+
+### Route schemas must be full JSON Schema
+
+```js
+// before: shorthand, rejected by Fastify 5
+schema: { querystring: { id: { type: 'string' } } }
+
+// after
+schema: {
+  querystring: {
+    type: 'object',
+    properties: { id: { type: 'string' } }
+  }
+}
+```
+
+Partial schemas supplied through `settings.routes[url].hooks` are merged into the plugin's own schema, so the plugin's schema must carry the `type: 'object'`.
+
+### Decorators with reference types
+
+```js
+// before
+app.decorateRequest('user', {})
+
+// after
+app.decorateRequest('user', null)
+// or, for a per-request default
+app.decorateRequest('cookies', { getter () { /* ... */ }, setter (value) { /* ... */ } })
+```
+
+### Removed APIs
+
+| Fastify 4 | Fastify 5 |
+|---|---|
+| `reply.sent = true` (reading `reply.sent` still works; assigning throws) | `reply.hijack()` |
+| `request.routerPath` | `request.routeOptions.url` |
+| `request.routerMethod` | `request.routeOptions.method` |
+| `request.connection` | `request.socket` |
+| `reply.getResponseTime()` | `reply.elapsedTime` |
+| `reply.context.config` / `request.context.config` | `reply.routeOptions.config` / `request.routeOptions.config` |
+
+### Plugin packages
+
+Plugins that depend on Fastify plugins should move to their Fastify 5 majors, for example `@fastify/multipart` 9.
