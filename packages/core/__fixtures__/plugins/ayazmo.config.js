@@ -47,6 +47,20 @@ export default {
       path: path.resolve(path.join(__dirname, 'plugins')),
       settings: {
         private: true,
+        routes: {
+          // Partial schema without `type`, merged into the plugin's own schema
+          '/v1/schema-test': {
+            hooks: () => ({
+              schema: {
+                body: {
+                  properties: {
+                    meta: { type: ['object', 'null'] }
+                  }
+                }
+              }
+            })
+          }
+        },
         admin: {
           routes: [
             {

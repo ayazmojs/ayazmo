@@ -117,6 +117,26 @@ describe('core: testing the plugin manager', () => {
     assert.deepEqual(body.content, 'test content')
   })
 
+  describe('route schema overrides from plugin settings', () => {
+    const post = (body) => fetch(path.join(host, 'v1/schema-test'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    })
+
+    it('keeps the plugin schema: content is still required', async () => {
+      const response = await post({ meta: null })
+      assert.equal(response.status, 400)
+    })
+
+    it('applies the merged override: meta must be an object or null', async () => {
+      assert.equal((await post({ content: 'a', meta: 'text' })).status, 400)
+      assert.equal((await post({ content: 'a', meta: { a: 1 } })).status, 200)
+      assert.equal((await post({ content: 'a', meta: null })).status, 200)
+      assert.equal((await post({ content: 'a' })).status, 200)
+    })
+  })
+
   it('tests alwaysFailAuth is enabled correctly in routes', async () => {
     const response = await fetch(path.join(host, 'v1/always-fail'), {
       method: 'POST'

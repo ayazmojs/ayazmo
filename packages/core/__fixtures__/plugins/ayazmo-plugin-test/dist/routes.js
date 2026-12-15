@@ -18,6 +18,24 @@ export default function routes (app) {
       }
     },
     {
+      // The fixture config adds `meta` to this schema through
+      // settings.routes['/v1/schema-test'].hooks, the way polls overrides schemas.
+      method: 'POST',
+      url: '/v1/schema-test',
+      schema: {
+        body: {
+          type: 'object',
+          required: ['content'],
+          properties: {
+            content: { type: 'string' }
+          }
+        }
+      },
+      handler: async (request, reply) => {
+        reply.code(200).send(request.body)
+      }
+    },
+    {
       method: 'POST',
       url: '/v1/always-fail',
       preHandler: alwaysFailAuth,
