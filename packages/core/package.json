@@ -1,6 +1,6 @@
 {
   "name": "@ayazmo/core",
-  "version": "0.6.8",
+  "version": "0.7.0-rc.0",
   "description": "Ayazmo core functionality",
   "exports": "./dist/index.js",
   "author": "Tsvetan Nikolov",
@@ -10,33 +10,31 @@
     "dist"
   ],
   "dependencies": {
-    "@ayazmo/types": "^0.6.8",
-    "@ayazmo/utils": "^0.6.8",
-    "@fastify/auth": "^4.6.1",
-    "@fastify/awilix": "^4.0.0",
-    "@fastify/cookie": "^9.3.1",
-    "@fastify/cors": "^9.0.1",
-    "@fastify/redis": "^6.2.0",
-    "@fastify/websocket": "^10.0.0",
-    "@graphql-tools/schema": "^10.0.6",
-    "@graphql-tools/utils": "^10.5.4",
+    "@ayazmo/types": "^0.7.0-rc.0",
+    "@ayazmo/utils": "^0.7.0-rc.0",
+    "@fastify/auth": "^5.1.2",
+    "@fastify/awilix": "^8.3.2",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/redis": "^8.0.0",
+    "@fastify/websocket": "^11.3.8",
     "add": "^2.0.6",
     "async-cache-dedupe": "^2.2.0",
     "awilix": "^12.0.3",
     "bullmq": "^5.21.2",
-    "fastify": "4.28.1",
+    "fastify": "^5.12.9",
     "globby": "^14.0.2",
     "graphql": "^16.9.0",
-    "mercurius": "^14.0.0",
-    "mercurius-auth": "^5.0.0",
+    "mercurius": "^16.14.2",
+    "mercurius-auth": "^6.0.0",
     "pino-pretty": "^10.3.0",
     "ulidx": "^2.4.1"
   },
   "scripts": {
-    "build": "rimraf dist && tsc --build",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --build",
     "watch": "tsc --build --watch",
     "prepublishOnly": "cross-env NODE_ENV=production tsc --build",
-    "test": "find __tests__ -name \"*.test.mjs\" -exec node --import tsx --test {} ';'"
+    "test": "find __tests__ -name \"*.test.mjs\" -print0 | xargs -0 -n1 node --import tsx --test"
   },
   "devDependencies": {
     "@types/node": "^20.11.24",
@@ -52,7 +50,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">19"
+    "node": ">=22.13.0"
   },
   "gitHead": "17593bb5beba1cc1344201629c6ca59483c226b7"
 }

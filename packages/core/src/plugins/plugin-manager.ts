@@ -183,7 +183,7 @@ async function bootstrapPlugins(app: AyazmoInstance, plugins: PluginConfig[]) {
         if (pluginModule.schema) {
           const result = pluginModule.schema.safeParse(plugin)
           if (!result.success) {
-            const errors = result.error.errors.map(err =>
+            const errors = result.error.issues.map(err =>
               `${err.path.join('.')}: ${err.message}`
             ).join('\n')
             throw new Error(`Invalid configuration for plugin '${plugin.name}':\n${errors}`)
