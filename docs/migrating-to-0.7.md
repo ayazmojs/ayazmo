@@ -29,6 +29,14 @@ An instance in `logger` throws `FST_ERR_LOG_INVALID_LOGGER_CONFIG` when the serv
 
 Pino 10 is also resolved now. Extra arguments to `log.error('message', value)` are only printed when the message has a `%s` placeholder; pass an object instead: `log.error({ err }, 'message')`.
 
+### MikroORM 6.6
+
+`@ayazmo/types` now installs `@mikro-orm/core`, `@mikro-orm/migrations` and `@mikro-orm/postgresql` at 6.6.20 (it was 6.4.1). 6.4.1 has a critical SQL injection fixed in 6.6.10 and a second SQL injection in `@mikro-orm/knex` fixed in 6.6.14. If your application declares `@mikro-orm/*` itself, keep every package on the same version as Ayazmo's; two copies of `@mikro-orm/core` break entity metadata.
+
+### `SqliteDriver` is no longer exported
+
+`@ayazmo/types` used to re-export `SqliteDriver`. It is removed, together with the `@mikro-orm/sqlite` dependency, because the framework itself only uses `PostgreSqlDriver` and the dependency brought in `sqlite3` and its native build chain. If you use SQLite, add `@mikro-orm/sqlite` to your own dependencies and import the driver from it.
+
 ### CORS
 
 `@fastify/cors` 11 narrowed its default allowed methods to `GET,HEAD,POST`. Ayazmo keeps the Fastify 4 default (`GET,HEAD,PUT,PATCH,POST,DELETE`) in its default config, so nothing changes unless you set `app.cors.methods` yourself. If you do, your list replaces the default.

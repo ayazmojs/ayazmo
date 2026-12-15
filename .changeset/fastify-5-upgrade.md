@@ -15,6 +15,13 @@ Upgrade to Fastify 5 (security release). Fastify 4.x has no fix for the current 
 - Decorators with a reference-type value (`decorateRequest('x', {})`) must use `{ getter, setter }`.
 - Removed Fastify 4 APIs: assigning `reply.sent` (use `reply.hijack()`), `request.routerPath`, `request.routerMethod`, `request.connection`, `reply.getResponseTime()`, `request.context` and `reply.context`.
 - Plugins must declare `fastify` as a peer dependency. A regular dependency on Fastify 4 installs a second copy next to Ayazmo's and breaks decorators.
+- `@ayazmo/types` no longer re-exports `SqliteDriver` and no longer depends on `@mikro-orm/sqlite`. The framework only ever used `PostgreSqlDriver`; the re-export pulled `sqlite3` and its native build toolchain (`node-gyp`, `tar`, `prebuild-install`) into every service. Applications that need SQLite install `@mikro-orm/sqlite` themselves.
+
+Other dependency security updates:
+
+- MikroORM 6.4.1 to 6.6.20 (`@mikro-orm/core`, `migrations`, `postgresql`). Fixes a critical SQL injection and a prototype pollution in `@mikro-orm/core`, and a SQL injection in `@mikro-orm/knex`. If your application pins `@mikro-orm/*`, use the same version so only one copy is installed.
+- `glob` 11 to 14 in `@ayazmo/utils`, `figlet` 1.8 to 1.11 in `ayazmo`.
+- Removed `@graphql-tools/schema` and `@graphql-tools/utils` from `@ayazmo/core`. Nothing imported them.
 
 Upgraded: `@fastify/auth` 5, `@fastify/awilix` 8, `@fastify/cookie` 11, `@fastify/cors` 11, `@fastify/redis` 8, `@fastify/websocket` 11, `mercurius` 16, `mercurius-auth` 6.
 
