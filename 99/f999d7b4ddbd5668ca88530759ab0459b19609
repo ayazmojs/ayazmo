@@ -1,0 +1,35 @@
+packages/core/package.json
+  s_a5d5151bbbf6b4::t_33d87c46375a51 3,13-14
+packages/utils/CHANGELOG.md
+  s_a5d5151bbbf6b4::t_33d87c46375a51 3-37
+packages/utils/package.json
+  s_a5d5151bbbf6b4::t_33d87c46375a51 3,19
+packages/types/CHANGELOG.md
+  s_a5d5151bbbf6b4::t_33d87c46375a51 3-32
+packages/ayazmo-cli/CHANGELOG.md
+  s_a5d5151bbbf6b4::t_33d87c46375a51 3-39
+.changeset/pre.json
+  s_a5d5151bbbf6b4::t_33d87c46375a51 1-13
+packages/ayazmo-cli/package.json
+  s_a5d5151bbbf6b4::t_33d87c46375a51 3,14-16
+packages/core/CHANGELOG.md
+  s_a5d5151bbbf6b4::t_33d87c46375a51 3-38
+packages/types/package.json
+  s_a5d5151bbbf6b4::t_33d87c46375a51 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "99f999d7b4ddbd5668ca88530759ab0459b19609",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
