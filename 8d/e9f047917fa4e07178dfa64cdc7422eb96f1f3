@@ -1,0 +1,35 @@
+package.json
+  s_a5d5151bbbf6b4::t_06c306ce62d176 41
+packages/ayazmo-cli/package.json
+  s_a5d5151bbbf6b4::t_06c306ce62d176 52
+packages/core/package.json
+  s_a5d5151bbbf6b4::t_06c306ce62d176 53
+packages/utils/package.json
+  s_a5d5151bbbf6b4::t_06c306ce62d176 37-39
+docs/migrating-to-0.7.md
+  s_a5d5151bbbf6b4::t_58b2bf076a73eb 40,42
+  s_a5d5151bbbf6b4::t_09b74ad4e18efd 9,11
+.github/workflows/ci-cd.yml
+  s_a5d5151bbbf6b4::t_06c306ce62d176 17
+.changeset/fastify-5-upgrade.md
+  s_a5d5151bbbf6b4::t_5946eeafc469e1 20
+  s_a5d5151bbbf6b4::t_34c97bffe3e608 12
+packages/types/package.json
+  s_a5d5151bbbf6b4::t_06c306ce62d176 31-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "8de9f047917fa4e07178dfa64cdc7422eb96f1f3",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
