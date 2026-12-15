@@ -1,0 +1,27 @@
+packages/ayazmo-cli/src/utils/download-from-github.ts
+  s_a5d5151bbbf6b4::t_f1bed8cdbc7953 6-9
+  s_a5d5151bbbf6b4::t_b8204096df6cc9 1-4,11-24,26-47
+packages/ayazmo-cli/__tests__/utils/download-from-github.test.mjs
+  s_a5d5151bbbf6b4::t_8e5c2839878c39 1-53,55-63
+  s_a5d5151bbbf6b4::t_cd9d4b94a1d612 54
+packages/ayazmo-cli/package.json
+  s_a5d5151bbbf6b4::t_8e5c2839878c39 27
+yarn.lock
+  s_a5d5151bbbf6b4::t_caa60e0f7dd137 1640-1643,1977,2038,2043,2291,2876,3101-3103,3105,3168,3791,3812,3819,3822,3829,3837,3857,4009,5097,5484,5489
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "6d0e0d5e8f953434952f7b8fb2740b73dd6e82a5",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
