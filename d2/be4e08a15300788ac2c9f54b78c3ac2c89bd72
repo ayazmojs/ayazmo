@@ -1,0 +1,23 @@
+README.md
+  s_a5d5151bbbf6b4::t_73ab43e05325cd 65-68
+.changeset/fastify-5-upgrade.md
+  s_a5d5151bbbf6b4::t_73ab43e05325cd 1-21
+docs/migrating-to-0.7.md
+  s_a5d5151bbbf6b4::t_73ab43e05325cd 1-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "d2be4e08a15300788ac2c9f54b78c3ac2c89bd72",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
