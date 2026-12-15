@@ -17,4 +17,12 @@ jobs:
           node-version: '22'
           cache: 'yarn'
       - run: yarn install --frozen-lockfile
+      # @ayazmo/utils and @ayazmo/core import each other, so a checkout without
+      # dist folders cannot build in one pass. Same order as the README.
+      - name: Bootstrap build
+        run: |
+          yarn workspace @ayazmo/types build
+          (cd packages/utils && npx tsc -p .) || true   # emits dist; one expected TS2307 for @ayazmo/core
+          yarn workspace @ayazmo/core build
+          yarn workspace @ayazmo/utils build
       - run: yarn test
