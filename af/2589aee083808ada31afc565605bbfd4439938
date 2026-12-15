@@ -1,0 +1,23 @@
+package.json
+  s_a5d5151bbbf6b4::t_1052a8638b66b5 53-55
+packages/ayazmo-cli/package.json
+  s_a5d5151bbbf6b4::t_f3259e307bd50a 25,51-54
+yarn.lock
+  s_a5d5151bbbf6b4::t_2cd1689fd5076c 895-925,927-928,931-934,936-943,945-948,950-952,954-957,959-960,962-1046,1971,1974-1978,2011,2635-2646,2657-2663,2738,3153,3158-3164,3208-3218,3921-3924,4741-4744,4755,4782,4784,4855,4860,5167,5226,5228,5231-5234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "af2589aee083808ada31afc565605bbfd4439938",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
