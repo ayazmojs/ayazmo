@@ -1,0 +1,21 @@
+docs/migrating-to-0.7.md
+  s_a5d5151bbbf6b4::t_ee97241d8b6381 32-39
+.changeset/fastify-5-upgrade.md
+  s_a5d5151bbbf6b4::t_6a30c8f88002d9 18-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "a79ef2fa9c422eddfa3365ba5c35741804ba737c",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
