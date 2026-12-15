@@ -1,0 +1,28 @@
+packages/core/src/emitter/RedisEventEmitter.ts
+  s_a5d5151bbbf6b4::t_2d48228f99ba5e 233-236
+packages/core/src/server.ts
+  s_a5d5151bbbf6b4::t_ae593d9fe2830c 69-70
+  s_a5d5151bbbf6b4::t_39f8e8c714c31d 1
+packages/core/__fixtures__/build-server.js
+  s_a5d5151bbbf6b4::t_741acb0428b615 29
+packages/core/src/loaders/config.ts
+  s_a5d5151bbbf6b4::t_741acb0428b615 26-32
+packages/utils/src/test-utils/server-builder.ts
+  s_a5d5151bbbf6b4::t_741acb0428b615 113,116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "ab2f6b7981bd4da9d36058eecb66a9ffdc59ee68",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
