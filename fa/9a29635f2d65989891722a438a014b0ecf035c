@@ -1,0 +1,40 @@
+packages/core/__fixtures__/plugins/ayazmo-plugin-service-override/dist/services/test.js
+  s_a5d5151bbbf6b4::t_811d5d1cb180c4 1-9
+packages/core/__fixtures__/plugins/ayazmo-plugin-test/dist/services/test.js
+  s_a5d5151bbbf6b4::t_811d5d1cb180c4 1-20
+README.md
+  s_a5d5151bbbf6b4::t_79cf29d16766c6 92-93
+  s_a5d5151bbbf6b4::t_467752c8c48ce5 63-91
+packages/core/__fixtures__/plugins/ayazmo-plugin-test/dist/bootstrap.js
+  s_a5d5151bbbf6b4::t_811d5d1cb180c4 1-32
+package.json
+  s_a5d5151bbbf6b4::t_79cf29d16766c6 34
+packages/core/__fixtures__/plugins/ayazmo-plugin-test/dist/admin/routes.js
+  s_a5d5151bbbf6b4::t_811d5d1cb180c4 1-49
+packages/core/__fixtures__/plugins/ayazmo-plugin-test/dist/routes.js
+  s_a5d5151bbbf6b4::t_811d5d1cb180c4 1-39
+.gitignore
+  s_a5d5151bbbf6b4::t_811d5d1cb180c4 24-25
+packages/utils/package.json
+  s_a5d5151bbbf6b4::t_811d5d1cb180c4 16
+packages/ayazmo-cli/package.json
+  s_a5d5151bbbf6b4::t_4c0a9a481bc842 43
+packages/core/package.json
+  s_a5d5151bbbf6b4::t_4c0a9a481bc842 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "fa9a29635f2d65989891722a438a014b0ecf035c",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
