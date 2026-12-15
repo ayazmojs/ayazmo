@@ -24,8 +24,7 @@
     "globby": "^14.0.1",
     "inquirer": "^12.1.0",
     "jscodeshift": "^17.1.1",
-    "ora": "^8.2.0",
-    "tiged": "^2.12.5"
+    "ora": "^8.2.0"
   },
   "bin": {
     "ayazmo": "./dist/index.js"
