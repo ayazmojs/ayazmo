@@ -1,0 +1,37 @@
+packages/core/__tests__/fastify-advisories.test.mjs
+  s_a5d5151bbbf6b4::t_fc599226f6aae9 1-69
+packages/core/__tests__/plugins/plugin-manager.test.mjs
+  s_a5d5151bbbf6b4::t_cd5155553448b6 120-139
+packages/core/__tests__/cache-redis.test.mjs
+  s_a5d5151bbbf6b4::t_dbcf7425e0aa67 1-58
+packages/core/__fixtures__/plugins/ayazmo.config.js
+  s_a5d5151bbbf6b4::t_cd5155553448b6 50-63
+packages/core/__fixtures__/plugins/ayazmo-plugin-test/dist/routes.js
+  s_a5d5151bbbf6b4::t_cd5155553448b6 21-37
+  s_a5d5151bbbf6b4::t_d6d73c36377f26 20
+packages/core/__tests__/cors.test.mjs
+  s_a5d5151bbbf6b4::t_fc599226f6aae9 1-8,13,15-16,18-19,21-23,25-29,35-40
+  s_a5d5151bbbf6b4::t_c2d808f78c0956 9-12,14,17,20,24,30-34
+packages/core/__tests__/cors-user-methods.test.mjs
+  s_a5d5151bbbf6b4::t_c2d808f78c0956 1-33
+packages/core/__tests__/server-options.test.mjs
+  s_a5d5151bbbf6b4::t_fc599226f6aae9 1-49
+packages/core/__fixtures__/cache/redis-cache-ayazmo.config.js
+  s_a5d5151bbbf6b4::t_dbcf7425e0aa67 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "0f3e12ffacf8182cd4edf606ba164231665b4c69",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
