@@ -37,6 +37,10 @@ Pino 10 is also resolved now. Extra arguments to `log.error('message', value)` a
 
 `@ayazmo/types` used to re-export `SqliteDriver`. It is removed, together with the `@mikro-orm/sqlite` dependency, because the framework itself only uses `PostgreSqlDriver` and the dependency brought in `sqlite3` and its native build chain. If you use SQLite, add `@mikro-orm/sqlite` to your own dependencies and import the driver from it.
 
+### The `ayazmo` CLI needs `git` and Node.js 20.12
+
+`ayazmo app:create` and `ayazmo plugin:create` now fetch their templates with a shallow `git clone` (the previous `tiged` pinned a vulnerable node-tar). Install `git` where you run the CLI. The CLI's own Node requirement is 20.12 or later (`@ayazmo/core` stays at 20.9).
+
 ### CORS
 
 `@fastify/cors` 11 narrowed its default allowed methods to `GET,HEAD,POST`. Ayazmo keeps the Fastify 4 default (`GET,HEAD,PUT,PATCH,POST,DELETE`) in its default config, so nothing changes unless you set `app.cors.methods` yourself. If you do, your list replaces the default.
@@ -86,6 +90,19 @@ app.decorateRequest('cookies', { getter () { /* ... */ }, setter (value) { /* ..
 | `request.connection` | `request.socket` |
 | `reply.getResponseTime()` | `reply.elapsedTime` |
 | `reply.context.config` / `request.context.config` | `reply.routeOptions.config` / `request.routeOptions.config` |
+
+### zod 4
+
+`@ayazmo/utils` re-exports `z`, and it is now zod 4. Core only needs `.safeParse()` and `error.issues` from a plugin's exported `schema`, so a plugin that brings its own zod 3 keeps working. If your plugin builds schemas with `z` from `@ayazmo/utils`:
+
+| zod 3 | zod 4 |
+|---|---|
+| `z.record(z.any())` | `z.record(z.string(), z.any())` |
+| `z.object({...}).optional().default({})` with nested defaults | `.optional().prefault({})` (`.default()` no longer parses the default, so nested defaults are skipped) |
+| `error.errors` | `error.issues` |
+| `z.any()` key omitted from input | now required; write `z.any().optional()` |
+
+Upstream reference: [zod 4 migration guide](https://zod.dev/v4/changelog).
 
 ### Plugin packages
 

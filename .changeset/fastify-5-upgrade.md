@@ -17,6 +17,9 @@ Upgrade to Fastify 5 (security release). Fastify 4.x has no fix for the current 
 - Plugins must declare `fastify` as a peer dependency. A regular dependency on Fastify 4 installs a second copy next to Ayazmo's and breaks decorators.
 - `@ayazmo/types` no longer re-exports `SqliteDriver` and no longer depends on `@mikro-orm/sqlite`. The framework only ever used `PostgreSqlDriver`; the re-export pulled `sqlite3` and its native build toolchain (`node-gyp`, `tar`, `prebuild-install`) into every service. Applications that need SQLite install `@mikro-orm/sqlite` themselves.
 
+- zod 3 to 4 (`@ayazmo/utils` re-exports `z`). zod 3 has no fix for its memory-exhaustion advisory. If you build schemas with `z` from `@ayazmo/utils`: `z.record()` needs a key schema (`z.record(z.string(), z.any())`), `.default({})` on an object no longer applies nested defaults (use `.prefault({})`), and `error.errors` is now `error.issues`. See docs/migrating-to-0.7.md.
+- The `ayazmo` CLI downloads project and plugin templates with `git clone` instead of `tiged` (which pinned node-tar 6 with critical advisories). `git` must be on the PATH. It also moves to `inquirer` 13 and requires Node.js 20.12 or later.
+
 Other dependency security updates:
 
 - MikroORM 6.4.1 to 6.6.20 (`@mikro-orm/core`, `migrations`, `postgresql`). Fixes a critical SQL injection and a prototype pollution in `@mikro-orm/core`, and a SQL injection in `@mikro-orm/knex`. If your application pins `@mikro-orm/*`, use the same version so only one copy is installed.
