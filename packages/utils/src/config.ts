@@ -103,7 +103,7 @@ export function dotExists(obj: NestedObject, path: string): boolean {
 export const pluginSchema = z.object({
   name: z.string().min(1, 'Plugin name must not be empty'),
   enabled: z.boolean().optional().default(true),
-  settings: z.record(z.any()).optional()
+  settings: z.record(z.string(), z.any()).optional()
 });
 
 /**
@@ -130,7 +130,7 @@ export const cacheSchema = z.object({
   enabled: z.boolean().optional(),
   storage: z.object({
     type: z.enum(['memory', 'redis']),
-    options: z.record(z.any()).optional()
+    options: z.record(z.string(), z.any()).optional()
   }).optional(),
   ttl: z.number().int().positive().optional(),
   stale: z.number().int().positive().optional()
@@ -182,7 +182,7 @@ export const appSchema = z.object({
   server: serverSchema,
   emitter: emitterSchema,
   redis: z.any().nullable().optional(),
-  cors: z.record(z.any()).optional(),
+  cors: z.record(z.string(), z.any()).optional(),
   cache: cacheSchema,
   enabledAuthProviders: z.array(z.string()).optional()
 });
@@ -237,8 +237,8 @@ export const configSchema = z.object({
     enabled: z.boolean().optional(),
     opts: adminOptsSchema,
     enabledAuthProviders: z.array(z.string()).optional(),
-    roles: z.record(z.any()).optional(),
-    routes: z.record(z.any()).optional()
+    roles: z.record(z.string(), z.any()).optional(),
+    routes: z.record(z.string(), z.any()).optional()
   }).optional(),
   plugins: z.array(pluginSchema).default([]),  // Default to empty array to match AppConfig
   app: appSchema,
@@ -267,7 +267,7 @@ export function validateSchema(config: AppConfig): ValidationResult {
   } catch (error) {
     if (error instanceof z.ZodError) {
       // Format Zod errors for better readability
-      const errors = error.errors.map(err => {
+      const errors = error.issues.map(err => {
         const path = err.path.join('.');
         return `${path}: ${err.message}`;
       });
@@ -300,7 +300,7 @@ export function parseConfig(config: unknown): {
     return { valid: true, errors: [], parsed };
   } catch (error) {
     if (error instanceof z.ZodError) {
-      const errors = error.errors.map(err => {
+      const errors = error.issues.map(err => {
         const path = err.path.join('.');
         return `${path}: ${err.message}`;
       });
