@@ -1,0 +1,25 @@
+packages/ayazmo-cli/package.json
+  s_a5d5151bbbf6b4::t_6d800f4f196ebd 3,14-16
+packages/core/package.json
+  s_a5d5151bbbf6b4::t_57272a133cad99 3,13-14
+packages/types/package.json
+  s_a5d5151bbbf6b4::t_a087068752485b 3
+packages/utils/package.json
+  s_a5d5151bbbf6b4::t_15366494a8cbc5 3,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "304b06c84eeeae0da4ae16fe91d755dcca3c0ad5",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
