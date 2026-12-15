@@ -26,7 +26,7 @@ if (fs.existsSync(envPath)) {
 }
 
 export default function buildServer (configPath) {
-  const server = new Server({ configPath: configPath ?? path.resolve(path.join(__dirname, 'ayazmo.config.js')), logger })
+  const server = new Server({ configPath: configPath ?? path.resolve(path.join(__dirname, 'ayazmo.config.js')), loggerInstance: logger })
   return server
 }
 
