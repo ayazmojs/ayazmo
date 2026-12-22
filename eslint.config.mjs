@@ -20,5 +20,12 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/ban-ts-comment': 'off'
     }
+  },
+  {
+    // Plain Node scripts used by the release workflow
+    files: ['.github/scripts/**/*.mjs'],
+    languageOptions: {
+      globals: { process: 'readonly', console: 'readonly', setTimeout: 'readonly' }
+    }
   }
 );

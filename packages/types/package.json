@@ -6,6 +6,11 @@
   "author": "Tsvetan Nikolov",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayazmojs/ayazmo.git",
+    "directory": "packages/types"
+  },
   "files": [
     "dist"
   ],

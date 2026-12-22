@@ -95,3 +95,7 @@ NODE_ENV=test yarn test
 The two Redis emitter suites (`redis-publisher-flow`, `redis-publisher-queue`) start a Redis server through `redis-memory-server`, which needs a `redis-server` binary. If installing it fails to compile (for example on macOS with the stock `make`), install with `REDISMS_DISABLE_POSTINSTALL=1` and point `REDISMS_SYSTEM_BINARY` at a `redis-server` on your path, for example a small wrapper that runs Redis in Docker.
 
 The root `yarn test` runs one package at a time (`--concurrency=1`) because `@ayazmo/utils` tests import `@ayazmo/core` at runtime while `@ayazmo/core` rebuilds its `dist`. Turbo does not forward `REDISMS_*` variables to tasks, so to run the Redis suites with a custom binary use `yarn workspace @ayazmo/core test` directly.
+
+### Releasing
+
+Releases are published by a GitHub Actions workflow, never by hand: `main` publishes stable versions under the `latest` dist-tag, and a branch in changesets pre mode publishes release candidates under `rc`. See [docs/releasing.md](docs/releasing.md).

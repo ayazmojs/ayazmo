@@ -1,0 +1,118 @@
+name: Release
+
+# One workflow publishes both kinds of release. See docs/releasing.md.
+#
+#   main                         -> stable versions, npm dist-tag `latest`
+#   a branch in changesets pre   -> prerelease versions (for example 0.7.0-rc.1), dist-tag `rc`
+#
+# `latest` can only be written from main: the plan job refuses anything else, and the
+# `npm-latest` environment is meant to be restricted to main in the repository settings.
+# Publishing is idempotent, so a version that is already on npm is never published twice.
+
+on:
+  push:
+    branches: ['**']
+    # Only a version bump can publish something, so only a version bump starts a run.
+    paths:
+      - '.changeset/pre.json'
+      - 'packages/*/package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per branch at a time, and never cancel a publish half way. A stable release on main
+# and a prerelease on a feature branch do not wait for each other.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      channel: ${{ steps.plan.outputs.channel }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: plan
+        run: node .github/scripts/release-plan.mjs --check-registry
+
+  publish:
+    name: Publish (${{ needs.plan.outputs.channel }}, tag ${{ needs.plan.outputs.tag }})
+    needs: plan
+    if: needs.plan.outputs.channel != 'skip'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Different environments let the repository settings protect `latest` more strictly
+    # than prereleases: restrict npm-latest to the main branch and require a reviewer.
+    environment: ${{ needs.plan.outputs.channel == 'latest' && 'npm-latest' || 'npm-prerelease' }}
+    permissions:
+      contents: write   # push the release tags
+      id-token: write   # npm trusted publishing (OIDC), no stored token
+    env:
+      CHANNEL: ${{ needs.plan.outputs.channel }}
+      DIST_TAG: ${{ needs.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+          registry-url: https://registry.npmjs.org
+
+      # The npm that ships with Node 22 is too old for trusted publishing.
+      - name: Install an npm that supports trusted publishing
+        run: npm install -g npm@^11.5.1 && npm --version
+
+      - run: yarn install --frozen-lockfile
+
+      # @ayazmo/utils and @ayazmo/core import each other, so a checkout without dist
+      # folders cannot build in one pass. Same order as the README.
+      - name: Build
+        run: |
+          yarn workspace @ayazmo/types build
+          (cd packages/utils && npx tsc -p .) || true   # emits dist; one expected TS2307 for @ayazmo/core
+          yarn workspace @ayazmo/core build
+          yarn workspace @ayazmo/utils build
+          yarn workspace ayazmo build
+
+      - name: Test
+        run: yarn test
+
+      - name: Check the built packages
+        run: |
+          for dir in packages/*/; do
+            test -s "${dir}dist/index.js" || { echo "::error::${dir}dist/index.js is missing or empty"; exit 1; }
+          done
+
+      - name: Record dist-tags before publishing
+        run: node .github/scripts/verify-dist-tags.mjs snapshot "$RUNNER_TEMP/latest-before.json"
+
+      # Stable: the tag is passed explicitly and the plan job only allows that on main.
+      # Prerelease: changesets refuses --tag in pre mode and takes the tag from
+      # .changeset/pre.json instead. The plan job checked that tag, and the next step
+      # fails the run if `latest` moved or the tag does not point at the new version.
+      # Lifecycle scripts are off on purpose: prepublishOnly would rebuild every package, and
+      # that rebuild fails once dist exists (TS5055, the utils <-> core import cycle).
+      # This publishes exactly the dist that was just built and tested.
+      - name: Publish
+        env:
+          NPM_CONFIG_IGNORE_SCRIPTS: 'true'
+        run: |
+          if [ "$CHANNEL" = "latest" ]; then
+            yarn changeset publish --tag latest
+          else
+            yarn changeset publish
+          fi
+
+      - name: Verify dist-tags
+        run: node .github/scripts/verify-dist-tags.mjs verify "$CHANNEL" "$DIST_TAG" "$RUNNER_TEMP/latest-before.json"
+
+      - name: Push release tags
+        run: git push origin --tags

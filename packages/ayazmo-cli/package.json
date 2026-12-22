@@ -9,6 +9,11 @@
   },
   "author": "Tsvetan Nikolov",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayazmojs/ayazmo.git",
+    "directory": "packages/ayazmo-cli"
+  },
   "type": "module",
   "dependencies": {
     "@ayazmo/core": "^0.7.0-rc.0",
