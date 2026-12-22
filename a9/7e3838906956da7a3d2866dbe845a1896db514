@@ -1,0 +1,23 @@
+docs/releasing.md
+  s_a5d5151bbbf6b4::t_1c86f6064ef88a 65-70
+.github/scripts/verify-dist-tags.mjs
+  s_a5d5151bbbf6b4::t_eaa31efb1e43d9 21-25,62-79,82-99
+.github/workflows/release.yml
+  s_a5d5151bbbf6b4::t_1c86f6064ef88a 107,165-167,170-174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "a97e3838906956da7a3d2866dbe845a1896db514",
+  "prompts": {},
+  "sessions": {
+    "s_a5d5151bbbf6b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "115def8c-092e-4ccb-afd1-eec46ffb747e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Anis Melliti <amelliti@webmd.net>"
+    }
+  }
+}
