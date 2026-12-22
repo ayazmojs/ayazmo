@@ -1,16 +1,21 @@
 {
   "name": "@ayazmo/types",
-  "version": "0.6.8",
+  "version": "0.7.0-rc.0",
   "description": "Core interfaces for Ayazmo",
   "exports": "./dist/index.js",
   "author": "Tsvetan Nikolov",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayazmojs/ayazmo.git",
+    "directory": "packages/types"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "rimraf dist && tsc --build",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --build",
     "watch": "tsc --build --watch",
     "prepublishOnly": "cross-env NODE_ENV=production tsc --build"
   },
@@ -19,15 +24,17 @@
   },
   "gitHead": "17593bb5beba1cc1344201629c6ca59483c226b7",
   "dependencies": {
-    "@mikro-orm/core": "6.4.1",
-    "@mikro-orm/migrations": "6.4.1",
-    "@mikro-orm/postgresql": "6.4.1",
-    "@mikro-orm/sqlite": "6.4.1",
+    "@mikro-orm/core": "6.6.20",
+    "@mikro-orm/migrations": "6.6.20",
+    "@mikro-orm/postgresql": "6.6.20",
     "awilix": "^12.0.3",
-    "fastify": "4.28.1"
+    "fastify": "^5.12.9"
   },
   "devDependencies": {
-    "@fastify/cors": "^9.0.1",
-    "@fastify/websocket": "10"
+    "@fastify/cors": "^11.4.3",
+    "@fastify/websocket": "^11.3.8"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

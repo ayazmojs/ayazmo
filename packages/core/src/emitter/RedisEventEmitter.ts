@@ -230,8 +230,10 @@ export class AyazmoWorker {
       this.app.log.error(err.stack || '')
     })
 
-    process.on('unhandledRejection', (reason, promise) => {
-      this.app.log.error('Unhandled Rejection at:', promise, 'reason:', reason)
+    process.on('unhandledRejection', (reason) => {
+      // pino only interpolates extra arguments when the message has %s
+      // placeholders, so pass the reason as the merging object instead.
+      this.app.log.error({ reason }, 'Unhandled Rejection')
     })
   }
 

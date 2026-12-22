@@ -23,7 +23,13 @@ export const loadConfig = async (app: AyazmoInstance): Promise<AppConfig> => {
         workers: []
       },
       redis: null,
-      cors: {},
+      // @fastify/cors 11 narrowed its default methods to GET,HEAD,POST. Keep the
+      // Fastify 4 behaviour. A string, not an array: user config is deep-merged
+      // with lodash merge, which merges arrays by index and would widen a
+      // service that sets e.g. methods: ['GET'].
+      cors: {
+        methods: 'GET,HEAD,PUT,PATCH,POST,DELETE'
+      },
       cache: {
         enabled: false,
         storage: {

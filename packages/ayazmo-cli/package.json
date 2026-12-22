@@ -1,6 +1,6 @@
 {
   "name": "ayazmo",
-  "version": "0.6.8",
+  "version": "0.7.0-rc.0",
   "description": "Ayazmo CLI to streamline the developers experience. Scaffold a new API, manage migrations and more",
   "exports": {
     ".": "./dist/index.js",
@@ -9,38 +9,40 @@
   },
   "author": "Tsvetan Nikolov",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayazmojs/ayazmo.git",
+    "directory": "packages/ayazmo-cli"
+  },
   "type": "module",
   "dependencies": {
-    "@ayazmo/core": "^0.6.8",
-    "@ayazmo/types": "^0.6.8",
-    "@ayazmo/utils": "^0.6.8",
-    "@npmcli/package-json": "^6.0.1",
+    "@ayazmo/core": "^0.7.0-rc.0",
+    "@ayazmo/types": "^0.7.0-rc.0",
+    "@ayazmo/utils": "^0.7.0-rc.0",
     "chalk": "^5.4.1",
     "commander": "^12.1.0",
     "dotenv": "^16.3.1",
     "execa": "^9.5.1",
-    "figlet": "^1.8.0",
+    "figlet": "^1.11.3",
     "figures": "^6.0.1",
     "globby": "^14.0.1",
-    "inquirer": "^12.1.0",
+    "inquirer": "^13.3.1",
     "jscodeshift": "^17.1.1",
-    "ora": "^8.2.0",
-    "tiged": "^2.12.5"
+    "ora": "^8.2.0"
   },
   "bin": {
     "ayazmo": "./dist/index.js"
   },
   "devDependencies": {
     "@types/figlet": "^1.7.0",
-    "@types/inquirer": "^9.0.7",
     "@types/jscodeshift": "^0.12.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.6.2"
   },
   "scripts": {
-    "build": "rimraf dist && tsc --build",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --build",
     "prepublishOnly": "cross-env NODE_ENV=production tsc --build",
-    "test": "find . -name \"*.test.mjs\" -exec node --test {} ';'"
+    "test": "find . -name \"*.test.mjs\" -not -path \"*/node_modules/*\" -print0 | xargs -0 -n1 node --test"
   },
   "files": [
     "dist",
@@ -50,5 +52,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "gitHead": "17593bb5beba1cc1344201629c6ca59483c226b7"
+  "gitHead": "17593bb5beba1cc1344201629c6ca59483c226b7",
+  "engines": {
+    "node": ">=22.13.0"
+  }
 }

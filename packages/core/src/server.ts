@@ -1,4 +1,4 @@
-import fastify, { FastifyRequest, FastifyReply } from 'fastify'
+import fastify, { FastifyRequest, FastifyReply, FastifyError } from 'fastify'
 import { FastifyAuthFunction, fastifyAuth } from '@fastify/auth'
 import cors from '@fastify/cors'
 import fastifyCookie from '@fastify/cookie'
@@ -66,7 +66,8 @@ export class Server {
   }
 
   private setDefaultErrorHandler (): void {
-    this.fastify.setErrorHandler((error, request, reply) => {
+    // Fastify 5 types the error as `unknown` unless the handler annotates it
+    this.fastify.setErrorHandler((error: FastifyError, request, reply) => {
       // Default error handling logic
       if (error.validation != null) {
         reply.status(400).send(error)

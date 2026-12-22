@@ -4,7 +4,7 @@ import { cloneRepository } from './download-from-github.js'
 import { PLUGINS_ROOT } from '@ayazmo/utils'
 import { askUserForPluginName, askUserForPackageManager } from './prompts.js'
 import CliLogger from './cli-logger.js'
-import PackagetJson from '@npmcli/package-json'
+import { updatePackageJson } from './update-package-json.js'
 import { isAyazmoProject } from './is-ayazmo-project.js'
 import { execa } from 'execa'
 
@@ -43,15 +43,13 @@ export async function createPlugin (): Promise<void> {
 
     // Download and extract the template
     await cloneRepository(repo, pluginInstallPath)
-    const pkgJson = await PackagetJson.load(pluginInstallPath)
-    pkgJson.update({
+    await updatePackageJson(pluginInstallPath, {
       name: pluginName,
       description: pluginName.replaceAll('-', ' '),
       keywords: [
         `${pluginName}`
       ]
     })
-    await pkgJson.save()
 
     // Install dependencies
     const packageManager = await askUserForPackageManager()

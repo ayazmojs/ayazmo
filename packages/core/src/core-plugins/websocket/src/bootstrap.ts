@@ -14,9 +14,9 @@ export const schema = z.object({
       verifyClient: z.function().optional(),
       clientTracking: z.boolean().optional(),
       perMessageDeflate: z.union([z.boolean(), z.object({}).passthrough()]).optional(),
-    }).optional().default({}),
+    }).optional().prefault({}),
     enableExampleRoutes: z.boolean().optional().default(false)
-  }).optional().default({})
+  }).optional().prefault({})
 })
 
 /**

@@ -21,6 +21,8 @@ www/**/.yarn/*
 .turbo
 build/**
 **/dist
+# test fixture plugins must keep their dist/ (the loader expects <plugin>/dist/*.js)
+!packages/core/__fixtures__/plugins/*/dist
 **/stats
 
 lerna-debug.log

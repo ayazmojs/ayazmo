@@ -110,9 +110,10 @@ export async function buildTestServer(
   logger.info(`Test server being built for "${testName}" with config at ${configPath}`)
   
   // Create server instance with logger
+  // Fastify 5 only accepts a logger instance through `loggerInstance`
   const server = new Server({ 
     configPath, 
-    logger
+    loggerInstance: logger
   })
   
   // Add test helpers to the server

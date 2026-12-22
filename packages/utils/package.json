@@ -1,32 +1,37 @@
 {
   "name": "@ayazmo/utils",
-  "version": "0.6.8",
+  "version": "0.7.0-rc.0",
   "description": "Ayazmo helper functions used in core and modules",
   "exports": "./dist/index.js",
   "author": "Tsvetan Nikolov",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayazmojs/ayazmo.git",
+    "directory": "packages/utils"
+  },
   "type": "module",
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "rimraf dist && tsc --build",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --build",
     "watch": "tsc --build --watch",
     "prepublishOnly": "cross-env NODE_ENV=production tsc --build",
-    "test": "node --import tsx --test __tests__"
+    "test": "node --import tsx --test __tests__/*.test.*"
   },
   "dependencies": {
-    "@ayazmo/types": "^0.6.8",
+    "@ayazmo/types": "^0.7.0-rc.0",
     "@fastify/error": "^4.0.0",
     "@types/fs-extra": "^11.0.4",
     "ast-types": "^0.14.2",
     "dotenv": "^16.4.7",
     "execa": "^9.5.2",
     "fs-extra": "^11.3.0",
-    "glob": "^11.0.1",
+    "glob": "^14.0.9",
     "lodash-es": "^4.17.21",
     "recast": "^0.23.11",
-    "zod": "^3.22.4"
+    "zod": "^4.6.7"
   },
   "publishConfig": {
     "access": "public"
@@ -34,5 +39,8 @@
   "gitHead": "17593bb5beba1cc1344201629c6ca59483c226b7",
   "devDependencies": {
     "@types/glob": "^8.1.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }
