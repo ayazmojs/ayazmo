@@ -18,8 +18,11 @@ import { spawnSync } from 'node:child_process'
 
 const root = process.env.RELEASE_ROOT ?? process.cwd()
 const registry = process.env.RELEASE_REGISTRY ?? 'https://registry.npmjs.org/'
-const attempts = Number(process.env.VERIFY_ATTEMPTS ?? 10)
-const delayMs = Number(process.env.VERIFY_DELAY_MS ?? 6000)
+// npm can take several minutes to show a version that `npm publish` already accepted (one to nine
+// minutes in the first real run), and the four packages do not appear together. So poll all of
+// them against one deadline instead of giving up on a package after a few seconds.
+const timeoutMs = Number(process.env.VERIFY_TIMEOUT_MS ?? 20 * 60 * 1000)
+const delayMs = Number(process.env.VERIFY_DELAY_MS ?? 10 * 1000)
 
 function packages () {
   const rootPackage = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
@@ -56,32 +59,44 @@ if (mode === 'snapshot') {
 } else if (mode === 'verify') {
   const [channel, tag, file] = args
   const before = JSON.parse(fs.readFileSync(file, 'utf8'))
-  const problems = []
-  for (const { name, version } of packages()) {
-    let tags
-    let ok = false
-    let reason = ''
-    let latestMoved = false
-    // The registry can take a few seconds to show a new version.
-    for (let attempt = 1; attempt <= attempts && !ok; attempt++) {
-      tags = distTags(name)
-      if (channel === 'latest') {
-        ok = tags.latest === version
-        reason = `latest is ${tags.latest ?? '(none)'}, expected ${version}`
-      } else {
-        const tagOk = tags[tag] === version
-        const latestOk = (tags.latest ?? null) === before[name]
-        ok = tagOk && latestOk
-        latestMoved = !latestOk
-        reason = !tagOk
-          ? `${tag} is ${tags[tag] ?? '(none)'}, expected ${version}`
-          : `latest moved to ${tags.latest ?? '(none)'}, expected it to stay ${before[name] ?? '(none)'}`
-      }
-      if (!ok && attempt < attempts) await sleep(delayMs)
+
+  const check = ({ name, version }) => {
+    const tags = distTags(name)
+    if (channel === 'latest') {
+      const ok = tags.latest === version
+      return { name, version, tags, ok, latestMoved: false, reason: `latest is ${tags.latest ?? '(none)'}, expected ${version}` }
     }
-    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}@${version}  ${JSON.stringify(tags)}`)
-    if (!ok) problems.push({ name, reason, latestMoved })
+    const tagOk = tags[tag] === version
+    const latestOk = (tags.latest ?? null) === before[name]
+    return {
+      name,
+      version,
+      tags,
+      ok: tagOk && latestOk,
+      latestMoved: !latestOk,
+      reason: !latestOk
+        ? `latest moved to ${tags.latest ?? '(none)'}, expected it to stay ${before[name] ?? '(none)'}`
+        : `${tag} is ${tags[tag] ?? '(none)'}, expected ${version}`
+    }
   }
+
+  const deadline = Date.now() + timeoutMs
+  let results
+  let lastLine = ''
+  for (;;) {
+    results = packages().map(check)
+    const line = results.map(r => `${r.name}: ${r.ok ? 'ok' : 'waiting'}`).join(', ')
+    if (line !== lastLine) console.log(`${new Date().toISOString()}  ${line}`)
+    lastLine = line
+    if (results.every(r => r.ok)) break
+    // A moved `latest` will not fix itself, so do not wait for it.
+    if (results.some(r => r.latestMoved)) break
+    if (Date.now() >= deadline) break
+    await sleep(delayMs)
+  }
+
+  for (const r of results) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.name}@${r.version}  ${JSON.stringify(r.tags)}`)
+  const problems = results.filter(r => !r.ok)
   if (problems.length > 0) {
     for (const { name, reason } of problems) console.error(`::error::${name}: ${reason}`)
     const moved = problems.filter(p => channel !== 'latest' && p.latestMoved && before[p.name])

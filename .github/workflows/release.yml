@@ -104,7 +104,7 @@ jobs:
     # test and plan must both have succeeded (implied), and plan must have asked for a publish.
     if: needs.plan.outputs.channel == 'latest' || needs.plan.outputs.channel == 'prerelease'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40   # includes up to 20 minutes waiting for npm to show the new versions
     # Different environments let the repository settings protect `latest` more strictly
     # than prereleases: npm-latest is restricted to the main branch and needs a reviewer.
     environment: ${{ needs.plan.outputs.channel == 'latest' && 'npm-latest' || 'npm-prerelease' }}
@@ -162,8 +162,13 @@ jobs:
             yarn changeset publish
           fi
 
-      - name: Verify dist-tags
-        run: node .github/scripts/verify-dist-tags.mjs verify "$CHANNEL" "$DIST_TAG" "$RUNNER_TEMP/latest-before.json"
-
+      # Changesets only tags what it published, so push the tags now. They must not depend on
+      # the verification below: a re-run finds every version on npm and publishes nothing, so a
+      # tag that is lost here is never created.
       - name: Push release tags
         run: git push origin --tags
+
+      # npm can take several minutes to show a version that publish already accepted, and the
+      # packages do not appear together, so this waits (up to 20 minutes) before it judges.
+      - name: Verify dist-tags
+        run: node .github/scripts/verify-dist-tags.mjs verify "$CHANNEL" "$DIST_TAG" "$RUNNER_TEMP/latest-before.json"

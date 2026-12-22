@@ -62,6 +62,12 @@ The workflow publishes with npm trusted publishing, so no npm token is stored in
 - **The publish step failed half way.** Re-run the workflow. Versions that are already on npm are skipped, so it only publishes what is missing.
 - **A bad version is on npm.** Versions cannot be re-used. Publish a new version, and deprecate the bad one with `npm deprecate`.
 
+## What to expect during a release
+
+- **npm shows new versions late.** In the first real run the publish step finished in seconds, but the versions appeared on npm one to nine minutes later, and not all at the same time. The verify step waits up to 20 minutes before it judges.
+- **Do not announce or install a release until the run is green.** For a stable release this matters most: for a few minutes `ayazmo@0.7.0` can be visible before `@ayazmo/core@0.7.0` is, and installing in that window fails.
+- **The release tags are pushed right after the publish step**, before verification, so a slow or failed verification cannot lose them.
+
 ## Why the workflow is shaped this way
 
 - **It publishes the `dist` that was built and tested.** `prepublishOnly` rebuilds each package, and that rebuild fails once `dist` exists (TS5055, from the `@ayazmo/utils` and `@ayazmo/core` import cycle). The workflow turns lifecycle scripts off for the publish step instead.
