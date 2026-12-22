@@ -1,6 +1,14 @@
 # Releasing
 
-Releases are published by the **Release** workflow ([.github/workflows/release.yml](../.github/workflows/release.yml)). Nobody runs `npm publish` by hand.
+Tests and releases run in one pipeline, the **CI/CD** workflow ([.github/workflows/release.yml](../.github/workflows/release.yml)), with three jobs. Nobody runs `npm publish` by hand.
+
+| Job | Runs | What it does |
+| --- | --- | --- |
+| `test` | every push, and pull requests from forks | builds and runs the tests. This is the check the `main-pr` ruleset requires |
+| `plan` | every push | decides what this ref may publish: nothing, a prerelease or a stable release |
+| `publish` | only when `plan` asks for it and `test` passed | publishes the `dist` that `test` built, then checks the registry |
+
+A pull request from a branch of this repository does not start its own run, because the push run for the same commit already covers it. Pull requests never publish.
 
 | Where | What it publishes | npm dist-tag |
 | --- | --- | --- |
@@ -14,7 +22,7 @@ All four packages (`@ayazmo/types`, `@ayazmo/utils`, `@ayazmo/core`, `ayazmo`) s
 
 ## How a run decides
 
-A run starts when a push changes `.changeset/pre.json` or a `packages/*/package.json`, or when you start it by hand. The plan step (`.github/scripts/release-plan.mjs`) then picks one outcome:
+Every push runs the pipeline, but only a version bump can publish. The plan job (`.github/scripts/release-plan.mjs`) picks one outcome:
 
 - **`main`, stable versions, no `.changeset/pre.json`**: publish `latest`.
 - **`main` while still in pre mode**: publish nothing and print a warning. This is what happens when a prerelease branch is merged: the merge itself never releases.

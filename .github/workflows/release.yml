@@ -1,35 +1,90 @@
-name: Release
+name: CI/CD
 
-# One workflow publishes both kinds of release. See docs/releasing.md.
+# One pipeline: test, plan, publish. See docs/releasing.md.
+#
+#   test     builds and tests every push and every pull request from a fork
+#   plan     decides what this ref may publish (nothing, a prerelease, or a stable release)
+#   publish  runs only when plan says so and test passed, and publishes the dist that test built
 #
 #   main                         -> stable versions, npm dist-tag `latest`
 #   a branch in changesets pre   -> prerelease versions (for example 0.7.0-rc.1), dist-tag `rc`
+#   any other ref                -> tests only
+#
+# The file name is registered with npm as the trusted publisher, so do not rename it
+# without changing that setting on all four packages.
 #
 # `latest` can only be written from main: the plan job refuses anything else, and the
-# `npm-latest` environment is meant to be restricted to main in the repository settings.
+# `npm-latest` environment is restricted to main in the repository settings.
 # Publishing is idempotent, so a version that is already on npm is never published twice.
 
 on:
   push:
     branches: ['**']
-    # Only a version bump can publish something, so only a version bump starts a run.
-    paths:
-      - '.changeset/pre.json'
-      - 'packages/*/package.json'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# One run per branch at a time, and never cancel a publish half way. A stable release on main
-# and a prerelease on a feature branch do not wait for each other.
+# One run per ref at a time, and never cancel a publish half way.
 concurrency:
-  group: release-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  test:
+    # The main-pr ruleset requires a check named `test`, so keep this job id and name.
+    name: test
+    # A pull request from a branch of this repository is already covered by the push run
+    # for the same commit, so only pull requests from forks run here. Without this every
+    # push to a branch with an open pull request would start two identical runs.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'yarn'
+      - run: yarn install --frozen-lockfile
+
+      # @ayazmo/utils and @ayazmo/core import each other, so a checkout without dist
+      # folders cannot build in one pass. Same order as the README.
+      - name: Bootstrap build
+        run: |
+          yarn workspace @ayazmo/types build
+          (cd packages/utils && npx tsc -p .) || true   # emits dist; one expected TS2307 for @ayazmo/core
+          yarn workspace @ayazmo/core build
+          yarn workspace @ayazmo/utils build
+          yarn workspace ayazmo build
+
+      - name: Test
+        run: yarn test
+
+      - name: Check the built packages
+        run: |
+          for dir in packages/*/; do
+            test -s "${dir}dist/index.js" || { echo "::error::${dir}dist/index.js is missing or empty"; exit 1; }
+          done
+
+      # The publish job ships exactly these files, so what is published is what was tested.
+      - name: Package the tested dist
+        if: github.event_name != 'pull_request'
+        run: tar -czf "$RUNNER_TEMP/dist.tgz" packages/*/dist
+      - name: Upload the tested dist
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: ${{ runner.temp }}/dist.tgz
+          retention-days: 1
+          if-no-files-found: error
+
   plan:
-    name: Plan
+    name: plan
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -44,13 +99,14 @@ jobs:
         run: node .github/scripts/release-plan.mjs --check-registry
 
   publish:
-    name: Publish (${{ needs.plan.outputs.channel }}, tag ${{ needs.plan.outputs.tag }})
-    needs: plan
-    if: needs.plan.outputs.channel != 'skip'
+    name: publish (${{ needs.plan.outputs.channel }}, tag ${{ needs.plan.outputs.tag }})
+    needs: [test, plan]
+    # test and plan must both have succeeded (implied), and plan must have asked for a publish.
+    if: needs.plan.outputs.channel == 'latest' || needs.plan.outputs.channel == 'prerelease'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     # Different environments let the repository settings protect `latest` more strictly
-    # than prereleases: restrict npm-latest to the main branch and require a reviewer.
+    # than prereleases: npm-latest is restricted to the main branch and needs a reviewer.
     environment: ${{ needs.plan.outputs.channel == 'latest' && 'npm-latest' || 'npm-prerelease' }}
     permissions:
       contents: write   # push the release tags
@@ -70,23 +126,18 @@ jobs:
       - name: Install an npm that supports trusted publishing
         run: npm install -g npm@^11.5.1 && npm --version
 
-      - run: yarn install --frozen-lockfile
+      # Only the changesets CLI is needed here, so skip install scripts (they compile Redis
+      # for the test suites, which this job does not run).
+      - run: yarn install --frozen-lockfile --ignore-scripts
 
-      # @ayazmo/utils and @ayazmo/core import each other, so a checkout without dist
-      # folders cannot build in one pass. Same order as the README.
-      - name: Build
+      - name: Download the tested dist
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: ${{ runner.temp }}
+      - name: Unpack the tested dist
         run: |
-          yarn workspace @ayazmo/types build
-          (cd packages/utils && npx tsc -p .) || true   # emits dist; one expected TS2307 for @ayazmo/core
-          yarn workspace @ayazmo/core build
-          yarn workspace @ayazmo/utils build
-          yarn workspace ayazmo build
-
-      - name: Test
-        run: yarn test
-
-      - name: Check the built packages
-        run: |
+          tar -xzf "$RUNNER_TEMP/dist.tgz"
           for dir in packages/*/; do
             test -s "${dir}dist/index.js" || { echo "::error::${dir}dist/index.js is missing or empty"; exit 1; }
           done

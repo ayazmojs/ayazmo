@@ -132,6 +132,12 @@ if (refType !== 'branch' || !ref) {
   finish({ channel: 'skip', tag: '', reason: `ref type "${refType}" is not a branch` })
 }
 
+// A pull request run has a ref like "17/merge" and must never publish, whatever the files say.
+const event = process.env.GITHUB_EVENT_NAME ?? ''
+if (event === 'pull_request' || event === 'pull_request_target') {
+  finish({ channel: 'skip', tag: '', reason: `"${event}" events never publish` })
+}
+
 const packages = publishablePackages()
 const pre = readJson(path.join(root, '.changeset', 'pre.json'))
 const inPreMode = pre?.mode === 'pre'
